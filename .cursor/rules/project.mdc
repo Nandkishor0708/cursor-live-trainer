@@ -1,0 +1,55 @@
+---
+description: Project architecture and coding conventions for Cursor Live Trainer
+globs:
+  - "**/*.py"
+alwaysApply: true
+---
+
+# Cursor Live Trainer — Project Rules
+
+## Architecture
+
+Follow clean layered architecture:
+- `api/` — REST routes only, no business logic
+- `services/` — business logic orchestration
+- `repositories/` — data access (SQLite)
+- `rag/`, `ingestion/`, `llm/`, `vectorstore/` — infrastructure
+- `schemas/` — Pydantic DTOs for API
+- `models/` — SQLAlchemy ORM entities
+
+## Conventions
+
+- Python 3.12+, type hints on all functions
+- Async for all I/O (database, API calls, file operations)
+- Use dependency injection via `api/deps.py`
+- Raise `AppError` subclasses for application errors
+- Log with loguru, not print
+- Config via `get_settings()`, never hardcode secrets
+
+## RAG Rules
+
+- Answers must be grounded in retrieved context only
+- Always include source citations with document name and section
+- Use similarity threshold before LLM invocation
+- Return UNAVAILABLE_ANSWER when context is insufficient
+- Session-scoped queries use document_id filtering and lower threshold
+- Summary queries retrieve more chunks (SUMMARY_TOP_K) with a dedicated prompt
+
+## Data Input
+
+- Accept `.docx` transcript files only (no video/audio processing)
+- Parse with `python-docx` via `ingestion/docx_parser.py`
+- Store metadata in `documents` table, sections in `document_sections`
+
+## Testing
+
+- Write pytest tests for new services and repositories
+- Use `conftest.py` fixtures for database and HTTP client
+- Mock external APIs (OpenAI) in unit tests
+
+## Do Not
+
+- Put business logic in route handlers
+- Import infrastructure directly from routes (use services)
+- Commit `.env` or `data/` directory
+- Skip type hints or docstrings on public APIs

@@ -1,0 +1,32 @@
+---
+description: Testing conventions and patterns
+globs:
+  - "tests/**/*.py"
+alwaysApply: false
+---
+
+# Testing Rules
+
+## Structure
+
+- `tests/unit/` — isolated unit tests, mock external deps
+- `tests/integration/` — API and database integration tests
+- `conftest.py` — shared fixtures
+
+## Patterns
+
+- Use `@pytest.mark.asyncio` for async tests
+- Use `db_session` fixture for repository tests
+- Use `client` fixture for API tests
+- Mock OpenAI/ChromaDB in unit tests
+
+## Naming
+
+- Files: `test_<module>.py`
+- Functions: `test_<behavior>_<condition>`
+
+## Coverage Targets
+
+- Services and RAG pipeline: ≥80%
+- Repositories: all CRUD paths
+- API: all endpoints return expected status codes

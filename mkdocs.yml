@@ -1,0 +1,13 @@
+site_name: Cursor Live Trainer
+site_description: RAG chatbot for Cursor IDE training transcripts
+theme:
+  name: material
+nav:
+  - Home: index.md
+  - Architecture: architecture.md
+  - API: api.md
+  - Deployment: deployment.md
+  - Onboarding: onboarding.md
+docs_dir: docs
+plugins:
+  - search

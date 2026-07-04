@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% set active_page = "chat" %}
+{% block title %}Chat — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="chat-container d-flex flex-column h-100">
+    <div class="chat-header p-3 border-bottom">
+        <h5 class="mb-0">Cursor IDE Training Assistant</h5>
+        <small class="text-muted">Answers from uploaded training transcripts only</small>
+    </div>
+
+    <div id="chat-messages" class="chat-messages flex-grow-1 p-3 overflow-auto">
+        <div id="starter-questions" class="starter-questions">
+            <h6 class="text-muted mb-3">Try asking:</h6>
+            <div class="starter-chips d-flex flex-wrap gap-2">
+                <button type="button" class="btn btn-outline-primary btn-sm starter-chip" data-question="Provide summary of session 10">
+                    Provide summary of session 10
+                </button>
+                <button type="button" class="btn btn-outline-primary btn-sm starter-chip" data-question="Provide summary of session 11">
+                    Provide summary of session 11
+                </button>
+                <button type="button" class="btn btn-outline-primary btn-sm starter-chip" data-question="Provide summary of session 12">
+                    Provide summary of session 12
+                </button>
+                <button type="button" class="btn btn-outline-primary btn-sm starter-chip" data-question="What are the model selection criteria?">
+                    Model selection criteria
+                </button>
+                <button type="button" class="btn btn-outline-primary btn-sm starter-chip" data-question="How do I configure Cursor rules for a project?">
+                    How to configure Cursor rules
+                </button>
+                <button type="button" class="btn btn-outline-primary btn-sm starter-chip" data-question="What MCP servers were discussed in the training?">
+                    MCP servers overview
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="typing-indicator" class="typing-indicator px-3 d-none">
+        <span class="spinner-border spinner-border-sm me-2"></span>
+        <span>Thinking...</span>
+    </div>
+
+    <div class="chat-input p-3 border-top">
+        <form id="chat-form" class="d-flex gap-2">
+            <input type="text" id="message-input" class="form-control" placeholder="Ask about Cursor IDE training..." autocomplete="off" required>
+            <button type="submit" class="btn btn-primary" id="send-btn">
+                <i class="bi bi-send"></i>
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% set active_page = "settings" %}
+{% block title %}Settings — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="p-4">
+    <h4 class="mb-4">Settings</h4>
+    <div class="card">
+        <div class="card-body">
+            <div id="config-display">
+                <div class="text-center py-4">
+                    <div class="spinner-border" role="status"></div>
+                    <p class="mt-2 text-muted">Loading configuration...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+    try {
+        const res = await fetch('/config');
+        const config = await res.json();
+        document.getElementById('config-display').innerHTML = `
+            <dl class="row">
+                <dt class="col-sm-4">App Name</dt><dd class="col-sm-8">${config.app_name}</dd>
+                <dt class="col-sm-4">Version</dt><dd class="col-sm-8">${config.version}</dd>
+                <dt class="col-sm-4">LLM Provider</dt><dd class="col-sm-8">${config.llm_provider}</dd>
+                <dt class="col-sm-4">Model</dt><dd class="col-sm-8">${config.model_name}</dd>
+                <dt class="col-sm-4">Embedding Model</dt><dd class="col-sm-8">${config.embedding_model}</dd>
+                <dt class="col-sm-4">Chunk Size</dt><dd class="col-sm-8">${config.chunk_size}</dd>
+                <dt class="col-sm-4">Chunk Overlap</dt><dd class="col-sm-8">${config.chunk_overlap}</dd>
+                <dt class="col-sm-4">Top K</dt><dd class="col-sm-8">${config.top_k}</dd>
+                <dt class="col-sm-4">Similarity Threshold</dt><dd class="col-sm-8">${config.similarity_threshold}</dd>
+                <dt class="col-sm-4">Temperature</dt><dd class="col-sm-8">${config.temperature}</dd>
+                <dt class="col-sm-4">Max Tokens</dt><dd class="col-sm-8">${config.max_tokens}</dd>
+                <dt class="col-sm-4">Allowed Formats</dt><dd class="col-sm-8">${config.allowed_document_extensions.join(', ')}</dd>
+            </dl>`;
+    } catch (e) {
+        document.getElementById('config-display').innerHTML = '<div class="alert alert-danger">Failed to load configuration.</div>';
+    }
+});
+</script>
+{% endblock %}
